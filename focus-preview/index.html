@@ -22,10 +22,22 @@
     <link rel="icon" href="/focus-preview/icon-night.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" data-app-icon="dark" />
     <link rel="apple-touch-icon" href="/focus-preview/apple-touch-icon.png" data-app-icon="touch" />
     <title>pasario</title>
-    <script type="module" crossorigin src="/focus-preview/assets/index-jW8ES09g.js"></script>
+    <style>
+      /* First frame, before the app's code runs (30 Nov 2026): the page's own colour, never white, and the loading circle
+         where the app draws its own (App.tsx Breathing, index.css .breathe-dot), so the app takes over without a jump. */
+      html, body { margin: 0; background: #fafafa; }
+      @media (prefers-color-scheme: dark) { html, body { background: #0a0a0a; } }
+      #boot { position: fixed; left: 50%; top: calc(68px + env(safe-area-inset-top, 0px) + 30dvh); width: 44px; height: 44px;
+        margin: -22px 0 0 -22px; border-radius: 9999px; background: rgb(94 114 196 / 0.28); box-shadow: 0 0 0 10px rgb(94 114 196 / 0.08);
+        animation: boot-breathe 5s ease-in-out infinite; }
+      @media (prefers-color-scheme: dark) { #boot { background: rgb(125 139 208 / 0.3); box-shadow: 0 0 0 10px rgb(125 139 208 / 0.08); } }
+      @keyframes boot-breathe { 0%, 100% { transform: scale(0.7); opacity: 0.45; } 50% { transform: scale(1.05); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #boot { animation: none; opacity: 0.7; } }
+    </style>
+    <script type="module" crossorigin src="/focus-preview/assets/index-CyulkPFn.js"></script>
     <link rel="stylesheet" crossorigin href="/focus-preview/assets/index-BiHqd6CF.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="boot" role="status" aria-label="Loading pasario"></div></div>
   </body>
 </html>
